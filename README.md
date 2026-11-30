@@ -2,9 +2,9 @@
 
 Two hotels in Portugal, a city hotel in Lisbon and a resort in the Algarve, lose **37% of their bookings to cancellation**. This analysis measures how big the problem is, finds which booking characteristics predict a cancellation, and turns that into recommendations the hotels can act on.
 
-**Notebook:** [`hotel_booking_analysis.ipynb`](hotel_booking_analysis.ipynb) · **Tools:** Python, pandas, matplotlib, seaborn
+**Notebook:** [`hotel_booking_analysis.ipynb`](hotel_booking_analysis.ipynb) · **Power BI:** [`powerbi/Hotel Bookings.pbip`](powerbi/) · **Tools:** Python, pandas, matplotlib, Power BI (TMDL, PBIR)
 
-![Cancellation rate by lead time](images/03-rate-by-lead-time.png)
+![Power BI report: overview scorecard](images/08-report-overview.png)
 
 ## Key findings
 
@@ -21,13 +21,17 @@ Two hotels in Portugal, a city hotel in Lisbon and a resort in the Algarve, lose
    - Repeat guests cancel 14.7% of the time, against 37.8% for first-timers.
    - Guests with at least one special request cancel 21.8%, against 47.8% for those with none.
 
-| By market segment | By arrival month |
+| By lead time | By market segment |
 |---|---|
-| ![Cancellation rate by segment](images/04-rate-by-segment.png) | ![Seasonality](images/05-seasonality.png) |
+| ![Cancellation rate by lead time](images/03-rate-by-lead-time.png) | ![Cancellation rate by segment](images/04-rate-by-segment.png) |
 
-| Price: kept vs cancelled | Largest source countries |
+| By arrival month | Price: kept vs cancelled |
 |---|---|
-| ![ADR by arrival month](images/06-adr-by-month.png) | ![Rate by country](images/07-rate-by-country.png) |
+| ![Seasonality](images/05-seasonality.png) | ![ADR by arrival month](images/06-adr-by-month.png) |
+
+| Largest source countries | By hotel |
+|---|---|
+| ![Rate by country](images/07-rate-by-country.png) | ![Rate by hotel](images/02-rate-by-hotel.png) |
 
 ## Recommendations
 
@@ -35,6 +39,22 @@ Two hotels in Portugal, a city hotel in Lisbon and a resort in the Algarve, lose
 - **Groups and tour operators:** put release dates and attrition terms into their contracts, and audit how non-refundable group blocks are recorded.
 - **Overbooking:** set levels by lead time and segment rather than one hotel-wide figure.
 - **Direct and repeat business:** grow it with loyalty offers and direct-booking benefits, and invite special requests at booking as a low-cost commitment nudge.
+
+## Power BI report
+
+[`powerbi/Hotel Bookings.pbip`](powerbi/) is a Power BI project (TMDL model, PBIR report) with four pages: Overview scorecard, Cancellation drivers, Seasonality and price, and Guests and markets.
+
+- **Star schema.** [`scripts/build_star.py`](scripts/build_star.py) applies the notebook's cleaning and writes one booking fact and 11 dimensions to `star/`, joined on integer surrogate keys. Tests check that every key resolves and that the totals match the notebook.
+- **Like-for-like change chips.** The data runs from July 2015 to August 2017, so the overview compares January to August 2017 with the same months of 2016, the only like-for-like window in the data.
+- **Comparison chips in tables.** Each market segment or country is compared with the average of everything in the table (using `ALLSELECTED`), so the chips stay correct under any slicer.
+- **Design.** A dark teal sidebar with a page navigator, a live booking-count pill and slicers in the header, KPI cards with coloured top rules, and white cards with thin borders.
+- **Data straight from this repository.** A `DataRoot` parameter points at `star/` on GitHub and Power Query unzips the fact file, so the report refreshes with no gateway.
+
+| Cancellation drivers | Seasonality and price | Guests and markets |
+|---|---|---|
+| ![Cancellation drivers page](images/09-report-drivers.png) | ![Seasonality and price page](images/10-report-season.png) | ![Guests and markets page](images/11-report-guests.png) |
+
+Every push runs the star-schema tests and Microsoft's Best Practice Analyzer rules on the model in GitHub Actions.
 
 ## Method
 
@@ -53,7 +73,7 @@ This is a reworked version of my 2023 analysis. Three conclusions changed once t
 - **Price:** it summed ADR rather than averaging it, which made price look like a driver. It isn't.
 - **Countries:** it counted cancellations instead of rating them, so Portugal simply dominated the pie.
 
-The refresh also adds lead time, deposit type and guest signals, and takes the fictional personal-data columns out of the published data.
+The refresh also adds lead time, deposit type and guest signals, takes the fictional personal-data columns out of the published data, and adds the star schema and Power BI report.
 
 ## Run it
 
@@ -62,9 +82,11 @@ pip install -r requirements.txt
 jupyter notebook hotel_booking_analysis.ipynb
 ```
 
-The data is in `data/hotel_bookings.csv.gz` (1.1 MB) and pandas reads it directly.
+The data is in `data/hotel_bookings.csv.gz` (1.1 MB) and pandas reads it directly. To rebuild the star schema for Power BI, run `python scripts/build_star.py`; then open `powerbi/Hotel Bookings.pbip` in Power BI Desktop. For offline work, run `python -m http.server 8766 --directory star` and set the `DataRoot` parameter to `http://localhost:8766/`.
 
 ## Data and licence
+
+**Country names:** from the operating system's ISO 3166 region list, with five codes named by hand (`data/country_names.csv`).
 
 **Data:** Antonio, N., de Almeida, A. and Nunes, L. (2019). *Hotel booking demand datasets.* Data in Brief, 22, 41–49. [doi:10.1016/j.dib.2018.11.126](https://doi.org/10.1016/j.dib.2018.11.126). Licensed CC BY 4.0. The copy here leaves out four fictional personal-data columns (name, email, phone number, card) that a public Kaggle version adds.
 

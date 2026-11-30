@@ -1,0 +1,179 @@
+country_id,country_code,country
+1,ABW,Aruba
+2,AGO,Angola
+3,AIA,Anguilla
+4,ALB,Albania
+5,AND,Andorra
+6,ARE,United Arab Emirates
+7,ARG,Argentina
+8,ARM,Armenia
+9,ASM,American Samoa
+10,ATA,Antarctica
+11,ATF,French Southern Territories
+12,AUS,Australia
+13,AUT,Austria
+14,AZE,Azerbaijan
+15,BDI,Burundi
+16,BEL,Belgium
+17,BEN,Benin
+18,BFA,Burkina Faso
+19,BGD,Bangladesh
+20,BGR,Bulgaria
+21,BHR,Bahrain
+22,BHS,Bahamas
+23,BIH,Bosnia & Herzegovina
+24,BLR,Belarus
+25,BOL,Bolivia
+26,BRA,Brazil
+27,BRB,Barbados
+28,BWA,Botswana
+29,CAF,Central African Republic
+30,CHE,Switzerland
+31,CHL,Chile
+32,CHN,China
+33,CIV,Côte d’Ivoire
+34,CMR,Cameroon
+35,CN,CN (code as recorded)
+36,COL,Colombia
+37,COM,Comoros
+38,CPV,Cabo Verde
+39,CRI,Costa Rica
+40,CUB,Cuba
+41,CYM,Cayman Islands
+42,CYP,Cyprus
+43,CZE,Czechia
+44,DEU,Germany
+45,DJI,Djibouti
+46,DMA,Dominica
+47,DNK,Denmark
+48,DOM,Dominican Republic
+49,DZA,Algeria
+50,ECU,Ecuador
+51,EGY,Egypt
+52,ESP,Spain
+53,EST,Estonia
+54,ETH,Ethiopia
+55,FIN,Finland
+56,FJI,Fiji
+57,FRA,France
+58,FRO,Faroe Islands
+59,GAB,Gabon
+60,GBR,United Kingdom
+61,GEO,Georgia
+62,GGY,Guernsey
+63,GHA,Ghana
+64,GIB,Gibraltar
+65,GLP,Guadeloupe
+66,GNB,Guinea-Bissau
+67,GRC,Greece
+68,GTM,Guatemala
+69,GUY,Guyana
+70,HKG,Hong Kong SAR
+71,HND,Honduras
+72,HRV,Croatia
+73,HUN,Hungary
+74,IDN,Indonesia
+75,IMN,Isle of Man
+76,IND,India
+77,IRL,Ireland
+78,IRN,Iran
+79,IRQ,Iraq
+80,ISL,Iceland
+81,ISR,Israel
+82,ITA,Italy
+83,JAM,Jamaica
+84,JEY,Jersey
+85,JOR,Jordan
+86,JPN,Japan
+87,KAZ,Kazakhstan
+88,KEN,Kenya
+89,KHM,Cambodia
+90,KIR,Kiribati
+91,KNA,St. Kitts & Nevis
+92,KOR,Korea
+93,KWT,Kuwait
+94,LAO,Laos
+95,LBN,Lebanon
+96,LBY,Libya
+97,LCA,St. Lucia
+98,LIE,Liechtenstein
+99,LKA,Sri Lanka
+100,LTU,Lithuania
+101,LUX,Luxembourg
+102,LVA,Latvia
+103,MAC,Macao SAR
+104,MAR,Morocco
+105,MCO,Monaco
+106,MDG,Madagascar
+107,MDV,Maldives
+108,MEX,Mexico
+109,MKD,North Macedonia
+110,MLI,Mali
+111,MLT,Malta
+112,MMR,Myanmar
+113,MNE,Montenegro
+114,MOZ,Mozambique
+115,MRT,Mauritania
+116,MUS,Mauritius
+117,MWI,Malawi
+118,MYS,Malaysia
+119,MYT,Mayotte
+120,NAM,Namibia
+121,NCL,New Caledonia
+122,NGA,Nigeria
+123,NIC,Nicaragua
+124,NLD,Netherlands
+125,NOR,Norway
+126,NPL,Nepal
+127,NZL,New Zealand
+128,OMN,Oman
+129,PAK,Pakistan
+130,PAN,Panama
+131,PER,Peru
+132,PHL,Philippines
+133,PLW,Palau
+134,POL,Poland
+135,PRI,Puerto Rico
+136,PRT,Portugal
+137,PRY,Paraguay
+138,PYF,French Polynesia
+139,QAT,Qatar
+140,ROU,Romania
+141,RUS,Russia
+142,RWA,Rwanda
+143,SAU,Saudi Arabia
+144,SDN,Sudan
+145,SEN,Senegal
+146,SGP,Singapore
+147,SLE,Sierra Leone
+148,SLV,El Salvador
+149,SMR,San Marino
+150,SRB,Serbia
+151,STP,São Tomé & Príncipe
+152,SUR,Suriname
+153,SVK,Slovakia
+154,SVN,Slovenia
+155,SWE,Sweden
+156,SYC,Seychelles
+157,SYR,Syria
+158,TGO,Togo
+159,THA,Thailand
+160,TJK,Tajikistan
+161,TMP,Timor-Leste (old code TMP)
+162,TUN,Tunisia
+163,TUR,Türkiye
+164,TWN,Taiwan
+165,TZA,Tanzania
+166,UGA,Uganda
+167,UKR,Ukraine
+168,UMI,U.S. Outlying Islands
+169,URY,Uruguay
+170,USA,United States
+171,UZB,Uzbekistan
+172,Unknown,Unknown
+173,VEN,Venezuela
+174,VGB,British Virgin Islands
+175,VNM,Vietnam
+176,ZAF,South Africa
+177,ZMB,Zambia
+178,ZWE,Zimbabwe

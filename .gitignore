@@ -1,2 +1,5 @@
 .ipynb_checkpoints/
 __pycache__/
+# Power BI Desktop per-user files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

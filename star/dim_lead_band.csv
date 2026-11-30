@@ -1,0 +1,7 @@
+lead_band_id,lead_band,min_days,max_days
+1,0-7 days,0,7
+2,8-30 days,8,30
+3,31-90 days,31,90
+4,91-180 days,91,180
+5,181-365 days,181,365
+6,Over 365 days,366,10000
